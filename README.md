@@ -17,5 +17,20 @@ Companies like Netflix, Swiggy, and Zomato utilize these techniques to monitor c
 2. Install dependencies: `pip install -r requirements.txt`
 3. Run the dashboard: `streamlit run app/dashboard.py`
 
+## TweetClaw Export Data
+
+Convert a reviewed TweetClaw CSV, JSON, JSONL, or NDJSON export into the
+existing `data/tweets.csv` training file:
+
+```bash
+python tweetclaw_to_tweets_csv.py exports/tweetclaw.json
+python src/process_data.py
+python src/train_model.py
+```
+
+The converter writes the `Text,Sentiment` columns expected by the current
+cleaning and training scripts. Rows without text or a usable sentiment label are
+skipped unless you intentionally set `--default-sentiment neutral`.
+
 ## Learning Outcomes
 This project demonstrates end-to-end ML pipeline development, from data cleaning and model training to deployment in a web-based dashboard.
